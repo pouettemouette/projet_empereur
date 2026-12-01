@@ -18,7 +18,7 @@ FORBIDDEN_PUBLIC_PHRASES = (
     "à compléter par le propriétaire", "google maps à intégrer", "éviter d'inventer",
 )
 PUBLIC_CONTENT_FILES = {
-    "index.html", "salle.html", "evenements.html", "hebergements.html",
+    "index.html", "salle.html", "evenements.html", "agenda.html", "hebergements.html",
     "galerie.html", "contact.html",
 }
 TEXT_SUFFIXES = {".html", ".css", ".js", ".json", ".xml", ".txt", ".md", ".yml", ".yaml", ".webmanifest", ""}
