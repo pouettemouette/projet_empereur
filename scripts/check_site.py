@@ -385,8 +385,8 @@ def validate_text_patterns(errors: list[str]) -> None:
     secret_patterns = [
         re.compile(r"AKIA[0-9A-Z]{16}"),
         re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
-        re.compile(r"\\bghp_[A-Za-z0-9_]{20,}\\b"),
-        re.compile(r"\\bsk-[A-Za-z0-9]{20,}\\b"),
+        re.compile(r"\bghp_[A-Za-z0-9_]{20,}\b"),
+        re.compile(r"\bsk-[A-Za-z0-9]{20,}\b"),
     ]
 
     for path in text_files():
