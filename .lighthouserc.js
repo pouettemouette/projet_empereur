@@ -7,6 +7,7 @@ module.exports = {
         "http://localhost:4173/",
         "http://localhost:4173/salle.html",
         "http://localhost:4173/evenements.html",
+        "http://localhost:4173/agenda.html",
         "http://localhost:4173/hebergements.html",
         "http://localhost:4173/galerie.html",
         "http://localhost:4173/contact.html"
