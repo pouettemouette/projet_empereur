@@ -282,6 +282,11 @@ a { color: inherit; }
   color: #fff;
   text-align: left;
 }
+.home-carousel .hero-introduction {
+  padding: 1.5rem;
+  border-radius: 6px;
+  background: rgba(15, 20, 17, .9);
+}
 .hero-introduction .eyebrow {
   color: var(--gold-on-dark);
 }
@@ -498,6 +503,7 @@ h3 { font-size: 1.45rem; }
   color: var(--cream);
   background: linear-gradient(135deg, var(--forest), var(--wine));
 }
+.cta-band .eyebrow { color: var(--gold-on-dark); }
 .cta-band h2 {
   max-width: 860px;
   margin-inline: auto;
@@ -1070,7 +1076,7 @@ a:focus-visible {
   .home-carousel .hero-slides { position: relative; inset: auto; aspect-ratio: 4 / 3; }
   .home-carousel .hero-slide img { object-fit: contain; object-position: center; background: var(--forest); }
   .home-carousel::after { display: none; }
-  .home-carousel .hero-introduction { position: relative; inset: auto; max-width: none; padding: 2rem 1.25rem 2.5rem; }
+  .home-carousel .hero-introduction { position: relative; inset: auto; max-width: none; padding: 2rem 1.25rem 2.5rem; border-radius: 0; background: var(--forest); }
   .home-carousel .hero-introduction h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
   .home-carousel .hero-carousel-btn { top: calc((100vw * .75) / 2); }
   .home-carousel .hero-carousel-dots { top: calc((100vw * .75) - 48px); bottom: auto; }
