@@ -59,7 +59,7 @@ def fail(message: str, errors: list[str]) -> None:
 def text_files() -> list[Path]:
     files = []
     for path in ROOT.rglob("*"):
-        if not path.is_file() or ".git" in path.parts:
+        if not path.is_file() or ".git" in path.parts or "node_modules" in path.parts:
             continue
         if path.suffix.lower() in BINARY_SUFFIXES:
             continue
@@ -117,7 +117,7 @@ def scan_json_for_placeholders(value: object, path: str, html_name: str, errors:
 
 def site_html_pages() -> list[Path]:
     return [
-        page for page in sorted(ROOT.glob("*.html"))
+        page for page in sorted([*ROOT.glob("*.html"), *ROOT.glob("en/*.html")])
         if not (
             re.fullmatch(r"google[0-9a-f]{16}\.html", page.name)
             and page.read_text(encoding="utf-8").strip() == f"google-site-verification: {page.name}"
@@ -235,7 +235,8 @@ def validate_sitemap(errors: list[str]) -> None:
             if not noindex:
                 fail(f"Utility page must declare noindex: {page.name}", errors)
             continue
-        url = f"{OFFICIAL_DOMAIN}/{'' if page.name == 'index.html' else page.name}"
+        relative = page.relative_to(ROOT).as_posix()
+        url = f"{OFFICIAL_DOMAIN}/{relative.removesuffix('index.html')}" if page.name == 'index.html' else f"{OFFICIAL_DOMAIN}/{relative}"
         expected_urls.add(url)
         if noindex:
             fail(f"Public page unexpectedly declares noindex: {page.name}", errors)
@@ -270,6 +271,27 @@ def validate_sitemap(errors: list[str]) -> None:
         fail("Sitemap contains /index.html", errors)
     if any("404.html" in loc for loc in locs):
         fail("Sitemap must not include 404.html", errors)
+
+
+def validate_languages(errors: list[str]) -> None:
+    for name in sorted(PUBLIC_CONTENT_FILES):
+        page_name = "" if name == "index.html" else name
+        urls = {"fr": f"{OFFICIAL_DOMAIN}/{page_name}", "en": f"{OFFICIAL_DOMAIN}/en/{page_name}"}
+        for language, path in (("fr", ROOT / name), ("en", ROOT / "en" / name)):
+            if not path.exists():
+                fail(f"Missing {language} page: {name}", errors)
+                continue
+            parser = SiteParser()
+            parser.feed(path.read_text(encoding="utf-8"))
+            html_languages = [attrs.get("lang") for tag, attrs in parser.tags if tag == "html"]
+            if html_languages != [language]:
+                fail(f"Wrong HTML language: {path.relative_to(ROOT)}", errors)
+            alternates = {attrs.get("hreflang"): attrs.get("href") for tag, attrs in parser.tags if tag == "link" and attrs.get("rel") == "alternate"}
+            if any(alternates.get(code) != url for code, url in urls.items()) or alternates.get("x-default") != urls["fr"]:
+                fail(f"Missing reciprocal language links: {path.relative_to(ROOT)}", errors)
+            switch = [attrs for tag, attrs in parser.tags if tag == "nav" and "language-switch" in attrs.get("class", "").split()]
+            if len(switch) != 1:
+                fail(f"Missing language switcher: {path.relative_to(ROOT)}", errors)
 
 
 def validate_manifest(errors: list[str]) -> None:
@@ -412,6 +434,7 @@ def main() -> int:
 
     validate_text_patterns(errors)
     validate_sitemap(errors)
+    validate_languages(errors)
     validate_manifest(errors)
     validate_404_paths(errors)
     validate_css_braces(errors)

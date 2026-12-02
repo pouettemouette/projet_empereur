@@ -1,4 +1,5 @@
 const body = document.body;
+const english = document.documentElement.lang === "en";
 
 const requestedDate = document.querySelector('input[type="date"][name="date_evenement"]');
 if (requestedDate) {
@@ -13,7 +14,7 @@ if (contactForm) {
   for (const field of contactForm.querySelectorAll('input[type="text"][required], textarea[required]')) {
     const validateText = () => {
       const isBlank = field.value.length > 0 && field.value.trim().length === 0;
-      field.setCustomValidity(isBlank ? "Veuillez renseigner ce champ." : "");
+      field.setCustomValidity(isBlank ? (document.documentElement.lang === "en" ? "Please complete this field." : "Veuillez renseigner ce champ.") : "");
     };
     field.addEventListener("input", validateText);
     field.addEventListener("change", validateText);
@@ -209,7 +210,7 @@ if (heroCarousel) {
 
       const dot = document.createElement("button");
       dot.type = "button";
-      dot.setAttribute("aria-label", `Afficher la photo ${index + 1}`);
+      dot.setAttribute("aria-label", english ? `Show photo ${index + 1}` : `Afficher la photo ${index + 1}`);
       dot.addEventListener("click", () => {
         showSlide(index);
         restartAutoplay();
@@ -357,19 +358,19 @@ if (galleryButtons.length) {
   const closeButton = document.createElement("button");
   closeButton.className = "lightbox-close";
   closeButton.type = "button";
-  closeButton.setAttribute("aria-label", "Fermer la photo");
+  closeButton.setAttribute("aria-label", english ? "Close photo" : "Fermer la photo");
   closeButton.textContent = "\u00d7";
 
   const previousButton = document.createElement("button");
   previousButton.className = "lightbox-nav lightbox-prev";
   previousButton.type = "button";
-  previousButton.setAttribute("aria-label", "Afficher la photo précédente");
+  previousButton.setAttribute("aria-label", english ? "Show previous photo" : "Afficher la photo précédente");
   previousButton.textContent = "\u2039";
 
   const nextButton = document.createElement("button");
   nextButton.className = "lightbox-nav lightbox-next";
   nextButton.type = "button";
-  nextButton.setAttribute("aria-label", "Afficher la photo suivante");
+  nextButton.setAttribute("aria-label", english ? "Show next photo" : "Afficher la photo suivante");
   nextButton.textContent = "\u203a";
 
   const frame = document.createElement("div");
