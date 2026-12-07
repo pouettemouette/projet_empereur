@@ -11,6 +11,39 @@ if (requestedDate) {
 }
 const contactForm = document.querySelector(".contact-form");
 if (contactForm) {
+  const requestType = contactForm.querySelector("#request-type");
+  const requestGuidance = contactForm.querySelector("#request-guidance");
+  if (requestType && requestGuidance) {
+    const visit = "Visite de la salle";
+    const room = "Location de salle";
+    const event = "Événement privé";
+    const professional = "Événement professionnel";
+    const stay = "Hébergement";
+    const typeByProject = new Map([
+      ["visite", visit], ["salle", room], ["sejour", stay]
+    ]);
+    const suggestions = new Map([
+      [visit, english ? "Give us one or two times that work for a visit and, if you know it, the date of your event. This does not book an appointment." : "Indiquez une ou deux disponibilités pour visiter la salle et, si vous la connaissez, la date de votre événement. La visite n’est pas réservée à ce stade."],
+      [room, english ? "Tell us what you are planning, your estimated guest count and any equipment or layout needs." : "Précisez le type d’événement, le nombre approximatif d’invités et vos besoins en équipement ou en aménagement."],
+      [event, english ? "Tell us what you are celebrating, your estimated guest count and any accommodation needs." : "Indiquez ce que vous fêtez, le nombre approximatif d’invités et si vous avez besoin d’hébergements."],
+      [professional, english ? "Tell us about your event, your estimated guest count and any accessibility or equipment needs." : "Précisez le format, le nombre de participants et vos besoins d’accès ou d’équipement."],
+      [stay, english ? "Please include your arrival and departure dates and the number of guests." : "Indiquez les dates d’arrivée et de départ ainsi que le nombre de voyageurs."]
+    ]);
+    const defaultGuidance = requestGuidance.textContent;
+    const project = new URLSearchParams(window.location.search).get("projet");
+    const preset = typeByProject.get(project);
+    if (!requestType.value && preset && Array.from(requestType.options).some(option => option.value === preset)) requestType.value = preset;
+    const updateGuidance = () => {
+      requestGuidance.textContent = suggestions.get(requestType.value) || (
+        !requestType.value && project === "evenement"
+          ? (english ? "Choose private event, professional event or show, then tell us your preferred date and estimated guest count." : "Choisissez événement privé, professionnel ou spectacle, puis indiquez la date envisagée et le nombre approximatif d’invités.")
+          : defaultGuidance
+      );
+    };
+    requestType.addEventListener("change", updateGuidance);
+    window.addEventListener("pageshow", updateGuidance);
+    updateGuidance();
+  }
   for (const field of contactForm.querySelectorAll('input[type="text"][required], textarea[required]')) {
     const validateText = () => {
       const isBlank = field.value.length > 0 && field.value.trim().length === 0;

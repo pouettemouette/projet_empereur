@@ -1145,3 +1145,21 @@ a:focus-visible {
 .language-switch a[aria-current="page"] { text-decoration: underline; text-underline-offset: .25em; }
 .language-switch a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 @media (max-width: 920px) { .language-switch { margin-left: auto; margin-right: .4rem; } }
+
+/* Practical venue information and enquiry actions. */
+.venue-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.event-hero .venue-actions { justify-content: flex-start; }
+.venue-actions .btn { text-align: center; }
+.cta-band .venue-actions .btn-outline { border-color: currentColor; color: inherit; }
+.venue-actions .btn-outline:hover { text-decoration: underline; }
+.venue-practical { padding-block: clamp(32px, 5vw, 64px); }
+.venue-facts { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 22px; }
+.venue-facts div { border-top: 1px solid currentColor; padding-top: 12px; }
+.venue-facts dt { font-weight: 700; }
+.venue-facts dd { margin: 6px 0 0; }
+.form-field-help { font-size: .95rem; margin: 0; }
+@media (max-width: 650px) {
+  .venue-facts { grid-template-columns: 1fr; gap: 14px; }
+  .venue-actions { width: 100%; gap: 8px; }
+  .venue-actions .btn { width: 100%; }
+}
