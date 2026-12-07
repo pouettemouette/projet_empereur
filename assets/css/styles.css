@@ -739,6 +739,7 @@ body[data-page="contact"] .page-intro p:not(.eyebrow) {
 }
 .form-honeypot { display: none; }
 .form-row { display: grid; gap: 7px; }
+.contact-form .form-row[hidden] { display: none; }
 .form-row.full,
 .form-status,
 .contact-form .btn,
