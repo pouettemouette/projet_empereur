@@ -623,7 +623,6 @@ body[data-page="contact"] .page-intro p:not(.eyebrow) {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
   object-fit: contain;
   transition: transform .25s ease, filter .25s ease;
 }
