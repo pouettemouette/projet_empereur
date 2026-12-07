@@ -62,6 +62,8 @@ if (contactForm) {
     requestType.addEventListener("change", updateContactFields);
     window.addEventListener("pageshow", updateContactFields);
     updateContactFields();
+    const dateFallback = contactForm.querySelector("#date-fallback");
+    if (dateFallback) dateFallback.hidden = true;
   }
   for (const field of contactForm.querySelectorAll('input[type="text"][required], textarea[required]')) {
     const validateText = () => {

@@ -62,7 +62,7 @@
         <div class="form-row" id="event-date-row"><label for="date">Date souhaitée (facultatif)</label><input id="date" name="date_evenement" type="date"></div>
         <div class="form-row" id="stay-arrival-row" hidden><label for="stay-arrival">Arrivée (facultatif)</label><input id="stay-arrival" name="date_arrivee" type="date" disabled></div>
         <div class="form-row" id="stay-departure-row" hidden><label for="stay-departure">Départ (facultatif)</label><input id="stay-departure" name="date_depart" type="date" disabled></div>
-        <noscript><p class="form-note">Pour un hébergement, indiquez vos dates d’arrivée et de départ dans le message.</p></noscript>
+        <p class="form-note" id="date-fallback">Pour un hébergement, indiquez vos dates d’arrivée et de départ dans le message.</p>
         <div class="form-row"><label for="people">Nombre de personnes (facultatif)</label><input id="people" name="nombre_personnes" type="number" min="1" inputmode="numeric"></div>
         <div class="form-row full"><label for="message">Message</label><textarea id="message" aria-describedby="request-guidance" name="message" rows="7" maxlength="5000" required=""></textarea><p class="form-field-help" id="request-guidance">Décrivez votre demande et indiquez les informations déjà connues.</p></div>
         <div class="form-row full consent-row"><label><input name="consentement" type="checkbox" value="oui" required=""> J'accepte que mes informations soient utilisées pour répondre à ma demande.</label></div>

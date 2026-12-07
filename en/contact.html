@@ -62,7 +62,7 @@
         <div class="form-row" id="event-date-row"><label for="date">Desired date (optional)</label><input id="date" name="date_evenement" type="date"></div>
         <div class="form-row" id="stay-arrival-row" hidden><label for="stay-arrival">Check-in (optional)</label><input id="stay-arrival" name="date_arrivee" type="date" disabled></div>
         <div class="form-row" id="stay-departure-row" hidden><label for="stay-departure">Check-out (optional)</label><input id="stay-departure" name="date_depart" type="date" disabled></div>
-        <noscript><p class="form-note">For an accommodation enquiry, include your check-in and check-out dates in the message.</p></noscript>
+        <p class="form-note" id="date-fallback">For an accommodation enquiry, include your check-in and check-out dates in the message.</p>
         <div class="form-row"><label for="people">Number of people (optional)</label><input id="people" name="nombre_personnes" type="number" min="1" inputmode="numeric"></div>
         <div class="form-row full"><label for="message">Message</label><textarea id="message" aria-describedby="request-guidance" name="message" rows="7" maxlength="5000" required=""></textarea><p class="form-field-help" id="request-guidance">Describe your enquiry and include any details you already know.</p></div>
         <div class="form-row full consent-row"><label><input name="consentement" type="checkbox" value="oui" required=""> I agree that my information will be used to respond to my request.</label></div>
