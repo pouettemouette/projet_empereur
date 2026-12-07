@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import re
 import sys
@@ -13,6 +15,12 @@ ROOT = Path(__file__).resolve().parents[1]
 OFFICIAL_DOMAIN = "https://www.chateau-monlet.fr"
 OLD_DOMAIN = "chateau-" + "de-monlet.fr"
 FORMSPREE_ENDPOINT = "https://formspree.io/f/mjgdkgwz"
+NAV_BOOTSTRAP = 'document.documentElement.classList.add("js-enabled");'
+NAV_BOOTSTRAP_TAG = f"<script>{NAV_BOOTSTRAP}</script>"
+NAV_BOOTSTRAP_HASH = "'sha256-" + base64.b64encode(
+    hashlib.sha256(NAV_BOOTSTRAP.encode()).digest()
+).decode() + "'"
+
 FORBIDDEN_PUBLIC_PHRASES = (
     "première v1", "aperçu responsive", "dans le projet", "prêt pour être branché",
     "à compléter par le propriétaire", "google maps à intégrer", "éviter d'inventer",
@@ -128,6 +136,20 @@ def site_html_pages() -> list[Path]:
 def validate_html(html_file: Path, errors: list[str]) -> None:
     parser = SiteParser()
     text = html_file.read_text(encoding="utf-8")
+    # Allow exactly this small, CSP-hashed pre-paint bootstrap. Other inline scripts still fail.
+    if 'class="nav-toggle"' in text:
+        csp = re.search(r'<meta http-equiv="Content-Security-Policy" content="([^"]+)">', text)
+        stylesheet = text.find('<link rel="stylesheet"')
+        sources = [] if not csp else next(
+            (directive.split()[1:] for directive in csp.group(1).split(";")
+             if directive.strip().startswith("script-src ")), []
+        )
+        if (text.count(NAV_BOOTSTRAP_TAG) != 1 or not csp
+                or not csp.end() <= text.find(NAV_BOOTSTRAP_TAG) < stylesheet
+                or NAV_BOOTSTRAP_HASH not in sources):
+            fail(f"Missing, late or unhashed navigation bootstrap in {html_file.name}", errors)
+        else:
+            text = text.replace(NAV_BOOTSTRAP_TAG, "", 1)
     parser.feed(text)
 
     if html_file.name in PUBLIC_CONTENT_FILES:
