@@ -158,7 +158,7 @@ a { color: inherit; }
   .js-enabled .mobile-sticky-cta.is-visible {
     display: none;
   }
-  body:not(.js-enabled) {
+  html:not(.js-enabled) body:not(.js-enabled) {
     padding-bottom: 0;
   }
 }
@@ -623,7 +623,6 @@ body[data-page="contact"] .page-intro p:not(.eyebrow) {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: auto;
   object-fit: contain;
   transition: transform .25s ease, filter .25s ease;
 }
@@ -856,16 +855,16 @@ a:focus-visible {
     width: 100%;
     margin-top: 4px;
   }
-  body:not(.js-enabled) .site-header {
+  html:not(.js-enabled) body:not(.js-enabled) .site-header {
     align-items: flex-start;
     flex-wrap: wrap;
   }
-  body:not(.js-enabled) .site-nav {
+  html:not(.js-enabled) body:not(.js-enabled) .site-nav {
     flex: 1 0 100%;
     flex-wrap: wrap;
     align-items: stretch;
   }
-  body:not(.js-enabled) .site-nav a {
+  html:not(.js-enabled) body:not(.js-enabled) .site-nav a {
     flex: 1 1 140px;
   }
   .js-enabled .site-nav {
@@ -920,7 +919,7 @@ a:focus-visible {
 }
 
 @media (max-width: 768px) {
-  body:not(.js-enabled):has(.mobile-sticky-cta) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  html:not(.js-enabled) body:not(.js-enabled):has(.mobile-sticky-cta) { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
   .mobile-sticky-cta {
     position: fixed;
     left: 16px;
