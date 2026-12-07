@@ -1,16 +1,29 @@
 const body = document.body;
 const english = document.documentElement.lang === "en";
 
-const requestedDate = document.querySelector('input[type="date"][name="date_evenement"]');
-if (requestedDate) {
+const contactForm = document.querySelector(".contact-form");
+if (contactForm) {
+  const eventDate = contactForm.querySelector("#date");
+  const stayArrival = contactForm.querySelector("#stay-arrival");
+  const stayDeparture = contactForm.querySelector("#stay-departure");
+  const dateFields = [eventDate, stayArrival, stayDeparture];
   const today = new Date();
   const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
     .toISOString()
     .slice(0, 10);
-  requestedDate.min = localToday;
-}
-const contactForm = document.querySelector(".contact-form");
-if (contactForm) {
+  dateFields.filter(Boolean).forEach(field => { field.min = localToday; });
+  const validateStayDates = () => {
+    if (!stayArrival || !stayDeparture) return;
+    const invalid = !stayDeparture.disabled && stayArrival.value && stayDeparture.value
+      && stayDeparture.valueAsNumber <= stayArrival.valueAsNumber;
+    stayDeparture.setCustomValidity(invalid
+      ? (english ? "Check-out must be after check-in." : "Le départ doit être après l’arrivée.")
+      : "");
+  };
+  [stayArrival, stayDeparture].filter(Boolean).forEach(field => {
+    field.addEventListener("input", validateStayDates);
+    field.addEventListener("change", validateStayDates);
+  });
   const requestType = contactForm.querySelector("#request-type");
   const requestGuidance = contactForm.querySelector("#request-guidance");
   if (requestType && requestGuidance) {
@@ -25,23 +38,30 @@ if (contactForm) {
       [room, english ? "Tell us what you are planning, your estimated guest count and any equipment or layout needs." : "Précisez le type d’événement, le nombre approximatif d’invités et vos besoins en équipement ou en aménagement."],
       [event, english ? "Tell us what you are celebrating, your estimated guest count and any accommodation needs." : "Indiquez ce que vous fêtez, le nombre approximatif d’invités et si vous avez besoin d’hébergements."],
       [professional, english ? "Tell us about your event, your estimated guest count and any accessibility or equipment needs." : "Précisez le format, le nombre de participants et vos besoins d’accès ou d’équipement."],
-      [stay, english ? "Please include your arrival and departure dates and the number of guests." : "Indiquez les dates d’arrivée et de départ ainsi que le nombre de voyageurs."]
+      [stay, english ? "Add any details that would help us plan your stay, such as your preferred room." : "Ajoutez les précisions utiles pour votre séjour, par exemple la chambre qui vous intéresse."]
     ]);
     const defaultGuidance = requestGuidance.textContent;
     const intent = new URLSearchParams(window.location.search).get("projet");
     const project = intent === "visite" ? "evenement" : intent;
     const preset = typeByProject.get(project);
     if (!requestType.value && preset && Array.from(requestType.options).some(option => option.value === preset)) requestType.value = preset;
-    const updateGuidance = () => {
+    const updateContactFields = () => {
+      const isStay = requestType.value === stay;
+      for (const field of dateFields.filter(Boolean)) {
+        const hidden = (field === eventDate) === isStay;
+        field.closest(".form-row").hidden = hidden;
+        field.disabled = hidden;
+      }
+      validateStayDates();
       requestGuidance.textContent = suggestions.get(requestType.value) || (
         !requestType.value && project === "evenement"
           ? (english ? "Choose private event, professional event or show, then tell us your preferred date and estimated guest count." : "Choisissez événement privé, professionnel ou spectacle, puis indiquez la date envisagée et le nombre approximatif d’invités.")
           : defaultGuidance
       );
     };
-    requestType.addEventListener("change", updateGuidance);
-    window.addEventListener("pageshow", updateGuidance);
-    updateGuidance();
+    requestType.addEventListener("change", updateContactFields);
+    window.addEventListener("pageshow", updateContactFields);
+    updateContactFields();
   }
   for (const field of contactForm.querySelectorAll('input[type="text"][required], textarea[required]')) {
     const validateText = () => {

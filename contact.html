@@ -30,10 +30,10 @@
 <body data-page="contact">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header">
-    <a class="brand" href="index.html"><img class="brand-crest" src="assets/images/blason-monlet.webp" alt="" width="146" height="200"><span>Château de Monlet</span></a>
+    <a class="brand" href="/"><img class="brand-crest" src="assets/images/blason-monlet.webp" alt="" width="146" height="200"><span>Château de Monlet</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Ouvrir le menu</span><span></span><span></span><span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Navigation principale">
-      <a href="index.html" data-nav="accueil">Accueil</a><a href="salle.html" data-nav="salle">Salle</a><a href="evenements.html" data-nav="evenements">Événements</a><a href="agenda.html" data-nav="agenda">Agenda</a><a href="hebergements.html" data-nav="hebergements">Hébergements</a><a href="galerie.html" data-nav="galerie">Galerie</a><a href="contact.html" data-nav="contact">Contact</a>
+      <a href="/" data-nav="accueil">Accueil</a><a href="salle.html" data-nav="salle">Salle</a><a href="evenements.html" data-nav="evenements">Événements</a><a href="agenda.html" data-nav="agenda">Agenda</a><a href="hebergements.html" data-nav="hebergements">Hébergements</a><a href="galerie.html" data-nav="galerie">Galerie</a><a href="contact.html" data-nav="contact">Contact</a>
     </nav>
   <nav class="language-switch" aria-label="Langue / Language"><a href="/contact.html" lang="fr" hreflang="fr" aria-current="page">FR</a><span aria-hidden="true">/</span><a href="/en/contact.html" lang="en" hreflang="en">EN</a></nav></header>
   <main id="contenu">
@@ -59,7 +59,10 @@
         <div class="form-row"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required=""></div>
         <div class="form-row"><label for="phone">Téléphone (facultatif)</label><input id="phone" name="telephone" type="tel" autocomplete="tel" maxlength="40"></div>
         <div class="form-row"><label for="request-type">Type de demande</label><select id="request-type" name="type_demande" required=""><option value="">Choisir</option><option>Location de salle</option><option>Spectacle</option><option>Événement privé</option><option>Événement professionnel</option><option>Hébergement</option><option>Événement de l’agenda</option><option>Autre</option></select></div>
-        <div class="form-row"><label for="date">Date souhaitée (facultatif)</label><input id="date" name="date_evenement" type="date"></div>
+        <div class="form-row" id="event-date-row"><label for="date">Date souhaitée (facultatif)</label><input id="date" name="date_evenement" type="date"></div>
+        <div class="form-row" id="stay-arrival-row" hidden><label for="stay-arrival">Arrivée (facultatif)</label><input id="stay-arrival" name="date_arrivee" type="date" disabled></div>
+        <div class="form-row" id="stay-departure-row" hidden><label for="stay-departure">Départ (facultatif)</label><input id="stay-departure" name="date_depart" type="date" disabled></div>
+        <noscript><p class="form-note">Pour un hébergement, indiquez vos dates d’arrivée et de départ dans le message.</p></noscript>
         <div class="form-row"><label for="people">Nombre de personnes (facultatif)</label><input id="people" name="nombre_personnes" type="number" min="1" inputmode="numeric"></div>
         <div class="form-row full"><label for="message">Message</label><textarea id="message" aria-describedby="request-guidance" name="message" rows="7" maxlength="5000" required=""></textarea><p class="form-field-help" id="request-guidance">Décrivez votre demande et indiquez les informations déjà connues.</p></div>
         <div class="form-row full consent-row"><label><input name="consentement" type="checkbox" value="oui" required=""> J'accepte que mes informations soient utilisées pour répondre à ma demande.</label></div>
@@ -81,7 +84,7 @@
   </main>
   <footer class="site-footer">
     <div class="footer-brand"><strong>Château de Monlet</strong><p>Un lieu de caractère pour vos événements et vos séjours.</p></div>
-    <nav aria-label="Navigation pied de page"><a href="index.html">Accueil</a><a href="salle.html">La salle</a><a href="evenements.html">Événements</a><a href="agenda.html">Agenda</a><a href="hebergements.html">Hébergements</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a></nav>
+    <nav aria-label="Navigation pied de page"><a href="/">Accueil</a><a href="salle.html">La salle</a><a href="evenements.html">Événements</a><a href="agenda.html">Agenda</a><a href="hebergements.html">Hébergements</a><a href="galerie.html">Galerie</a><a href="contact.html">Contact</a></nav>
     <div class="footer-bottom"><p>© Château de Monlet</p><div><a href="mentions-legales.html">Mentions légales</a><a href="politique-confidentialite.html">Confidentialité</a><a href="conditions-utilisation.html">Conditions d’utilisation</a></div></div>
   </footer>
   <script src="assets/js/main.js"></script>
